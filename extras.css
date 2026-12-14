@@ -1,0 +1,56 @@
+/* ===== أقسام جديدة: الأبطال + الأرقام + الاختبار ===== */
+.heroes-stage{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:0 auto}
+.hero-char{background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:20px 14px 16px;color:var(--text);font-family:inherit;cursor:pointer;display:grid;gap:8px;justify-items:center;transition:.3s}
+.hero-char:hover,.hero-char.on{transform:translateY(-8px);border-color:rgba(255,107,87,.7);box-shadow:0 22px 50px rgba(0,0,0,.35),0 0 30px rgba(255,107,87,.18)}
+.hero-char svg{width:130px;height:160px;animation:bob 3.2s ease-in-out infinite;overflow:visible}
+.hero-char:nth-child(2) svg{animation-delay:-1s}.hero-char:nth-child(3) svg{animation-delay:-2s}
+.hero-char.jump svg{animation:jump .6s ease}
+.hero-char .arm{transform-origin:101px 100px;animation:wave 1.3s ease-in-out infinite}
+.hero-char strong{font-size:17px}.hero-char small{font-size:12px;color:var(--mint)}
+.bubble{position:relative;max-width:640px;margin:34px auto 0;padding:20px 26px;text-align:center;font-size:16px;line-height:2;border-radius:18px;background:rgba(255,107,87,.12);border:1px solid rgba(255,107,87,.5);color:#fff}
+.bubble:before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;width:16px;height:16px;background:#2a1633;border-left:1px solid rgba(255,107,87,.5);border-top:1px solid rgba(255,107,87,.5);transform:rotate(45deg)}
+.bubble.pop{animation:pop .45s ease}
+.bubble small{display:block;margin-top:6px;color:var(--mint);font-size:12px}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.num-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:30px 20px;text-align:center;display:grid;gap:8px;justify-items:center;background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:.3s}
+.num-card:hover{transform:translateY(-8px) scale(1.02);border-color:rgba(255,200,87,.7);box-shadow:0 25px 50px rgba(0,0,0,.35)}
+.num-ico{font-size:40px;animation:bob 2.6s ease-in-out infinite}
+.num-card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,107,87,.35);top:-45px;inset-inline-end:-45px;animation:ring 2.4s ease-out infinite}
+.num-card b{font:900 clamp(46px,6vw,70px) Inter,sans-serif;line-height:1;background:linear-gradient(90deg,var(--mint),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num-card strong{font-size:18px}.num-card small{font-size:12px;color:var(--text-mid)}
+.quiz-card{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:22px;padding:34px;background:linear-gradient(140deg,rgba(58,24,70,.7),rgba(22,12,42,.85))}
+.q-meta{display:flex;justify-content:space-between;font:700 12px Inter;color:var(--mint);letter-spacing:1px;margin-bottom:14px}
+.q-bar{height:5px;border-radius:5px;background:rgba(255,255,255,.08);margin-bottom:22px;overflow:hidden}.q-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--orange));transition:width .5s}
+.q-title{font-size:21px;line-height:1.8;margin:0 0 20px}
+.q-opt{display:block;width:100%;text-align:start;margin-bottom:10px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:600 15px inherit;font-family:inherit;cursor:pointer;transition:.25s}
+.q-opt:hover:not(:disabled){border-color:var(--mint);transform:translateX(-4px)}
+.q-opt.ok{background:rgba(74,222,128,.18);border-color:#4ade80}.q-opt.bad{background:rgba(248,113,113,.18);border-color:#f87171;animation:shake .4s}
+.q-next{margin-top:12px;padding:12px 26px;border-radius:10px;border:0;background:var(--mint);color:#1d0a14;font:800 14px inherit;font-family:inherit;cursor:pointer;transition:.3s}.q-next:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(255,107,87,.35)}
+.q-score{text-align:center}.q-score b{display:block;font:900 70px Inter;color:var(--mint)}.q-score p{font-size:17px;color:var(--text-soft)}
+@keyframes bob{50%{transform:translateY(-10px)}}@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+@keyframes jump{30%{transform:translateY(-34px) scale(1.06)}60%{transform:translateY(0) scale(.97)}}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:scale(1);opacity:1}}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+nav{gap:24px!important}
+@media(max-width:750px){.heroes-stage,.num-grid{grid-template-columns:1fr}.hero-char svg{width:110px;height:135px}.quiz-card{padding:22px}.q-title{font-size:18px}}
+
+/* ===== شخصيات جديدة + فيديو العرض ===== */
+.hero-char .tail{transform-origin:92px 122px;animation:wag .28s ease-in-out infinite alternate}
+.hero-char .tongue{transform-origin:60px 82px;animation:pant .5s ease-in-out infinite alternate}
+.hero-char .rotor{transform-origin:16px 58px;animation:spinr .12s linear infinite alternate}
+.hero-char .rotor.r2{transform-origin:104px 58px}
+.hero-char .led{animation:ledb .8s steps(2) infinite}.hero-char .led.l2{animation-delay:-.4s}
+.hero-char:nth-child(4) svg{animation-delay:-.5s}.hero-char:nth-child(5) svg{animation-delay:-1.5s}.hero-char:nth-child(6) svg{animation-delay:-2.5s}
+@keyframes wag{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
+@keyframes pant{from{transform:scaleY(.7)}to{transform:scaleY(1.25)}}
+@keyframes spinr{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+@keyframes ledb{50%{opacity:.15}}
+.video-frame{position:relative;max-width:900px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(255,107,87,.4);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(255,107,87,.15);aspect-ratio:16/9;background:#0d0a1e}
+.video-frame video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.vplay{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:2px solid var(--mint);background:rgba(13,10,30,.6);color:var(--mint);font-size:30px;cursor:pointer;backdrop-filter:blur(8px);transition:.3s;animation:ring2 2s ease-out infinite}
+.vplay:hover{background:var(--mint);color:#1d0a14;transform:scale(1.1)}.vplay.hide{opacity:0;pointer-events:none}
+.vtag{position:absolute;top:16px;inset-inline-start:16px;padding:6px 12px;border-radius:8px;background:rgba(13,10,30,.7);font:700 11px Inter;letter-spacing:2px;color:var(--mint)}
+.vtag:before{content:"●";color:#ff3b3b;margin-inline-end:8px;animation:ledb 1s steps(2) infinite}
+@keyframes ring2{0%{box-shadow:0 0 0 0 rgba(255,107,87,.5)}100%{box-shadow:0 0 0 26px rgba(255,107,87,0)}}
+@media(max-width:750px){.heroes-stage{grid-template-columns:1fr 1fr}.hero-char strong{font-size:15px}.vplay{width:64px;height:64px}}

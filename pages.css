@@ -1,0 +1,36 @@
+.page-main{min-height:calc(100vh - 150px);padding:55px 10vw 100px}.back-link{font-size:12px;color:var(--mint);display:inline-flex;gap:10px;margin-bottom:55px}.page-hero{max-width:850px;margin-bottom:55px}.page-hero h1{font-size:clamp(42px,6vw,76px);margin-bottom:18px}.page-hero p{color:#bdb2d6;line-height:2;font-size:15px;max-width:650px}.content-panel{position:relative;border:1px solid var(--line);background:linear-gradient(140deg,rgba(58,24,70,.75),rgba(22,12,42,.85));border-radius:22px;padding:38px;overflow:hidden}.content-panel:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#ff8a5c;filter:blur(100px);opacity:.08;right:-80px;top:-90px;pointer-events:none}.panel-icon{width:55px;height:55px;border-radius:16px;background:rgba(255,107,87,.12);color:var(--mint);display:grid;place-items:center;font-size:25px;margin-bottom:20px}.content-panel h2{font-size:25px;margin:0 0 12px}.content-panel>p{color:#bdb2d6;line-height:2;font-size:13px}.placeholder-box{margin:32px 0;padding:45px 20px;text-align:center;border:1px dashed rgba(255,107,87,.35);border-radius:15px;background:rgba(255,107,87,.035);position:relative}.placeholder-symbol{font:700 40px Inter;color:var(--mint);display:block;margin-bottom:12px}.placeholder-box strong{font-size:17px}.placeholder-box p{color:#bdb2d6;font-size:12px}.placeholder-box small{color:#638398;font:9px Inter;letter-spacing:1px}.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tips-grid div{border:1px solid var(--line);border-radius:12px;padding:17px;display:grid;gap:8px}.tips-grid b{font:700 10px Inter;color:var(--mint)}.tips-grid strong{font-size:13px}.tips-grid span{font-size:10px;color:#b3a8cc;line-height:1.8}@media(max-width:650px){.page-main{padding:35px 6vw 70px}.back-link{margin-bottom:38px}.content-panel{padding:23px}.tips-grid{grid-template-columns:1fr}.page-hero h1{font-size:43px}}
+
+/* ===== Mobile fixes for inner pages ===== */
+@media(max-width:650px){
+  .page-main{min-height:auto}
+  .back-link{font-size:14px;padding:6px 0}
+  .page-hero h1{font-size:clamp(32px,10vw,43px);letter-spacing:0;line-height:1.3}
+  .page-hero p{font-size:15px;line-height:1.9}
+  .content-panel h2{font-size:22px}
+  .content-panel>p{font-size:14px}
+  .placeholder-box{padding:32px 14px}
+  .placeholder-box strong{font-size:16px}
+  .placeholder-box p{font-size:13px}
+  .placeholder-box small{display:block;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+  .tips-grid strong{font-size:14px}
+  .tips-grid span{font-size:12px}
+}
+
+
+/* ===== File boxes ===== */
+.files-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:32px 0}
+.files-grid[hidden],.placeholder-box[hidden]{display:none}
+.file-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.file-card:hover{transform:translateY(-6px);border-color:rgba(255,107,87,.45);box-shadow:0 20px 45px rgba(0,0,0,.22)}
+.file-thumb{height:150px;display:grid;place-items:center;background:rgba(255,107,87,.05);border-bottom:1px solid var(--line);overflow:hidden}
+.file-thumb img{width:100%;height:100%;object-fit:cover}
+.file-badge{font:800 20px Inter,sans-serif;color:var(--mint);width:62px;height:78px;display:grid;place-items:center;border:1px solid rgba(255,107,87,.4);border-radius:8px 14px 14px 8px;background:rgba(255,107,87,.08);box-shadow:8px 8px 0 rgba(255,107,87,.08)}
+.file-body{padding:16px 16px 12px;display:grid;gap:6px;align-content:start;flex:1}
+.file-body h3{font-size:15px;line-height:1.7;margin:0;overflow-wrap:anywhere}
+.file-body p{font-size:12px;color:#b3a8cc;line-height:1.8;margin:0}
+.file-actions{display:flex;gap:8px;padding:0 16px 16px}
+.file-btn{flex:1;text-align:center;font-family:inherit;font-weight:700;font-size:13px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04);transition:.25s}
+.file-btn:hover{border-color:var(--mint);color:var(--mint)}
+.file-btn.primary{background:var(--mint);border-color:var(--mint);color:#1d0a14}
+.file-btn.primary:hover{color:#1d0a14;box-shadow:0 8px 22px rgba(255,107,87,.25)}
+@media(max-width:650px){.files-grid{grid-template-columns:1fr}}
